@@ -1,0 +1,17 @@
+syntax = "proto3";
+package store;
+
+option go_package = "./pb";
+
+service StoreService {
+    rpc GenerateTextStream (PromptRequest) returns (stream TokenResponse);
+}
+
+message PromptRequest {
+    string user_prompt = 1;
+    string model_type = 2;      // e.g., "llama3" or "gpt-4"
+}
+
+message TokenResponse {
+    string token_chunk = 1;
+}

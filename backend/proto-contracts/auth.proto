@@ -1,0 +1,26 @@
+syntax = "proto3";
+package auth;
+
+option go_package = "./pb";    // for using Go
+
+service AuthService {
+    rpc ValidateUser (LoginRequest) returns (LoginResponse);
+    rpc CreateNewUser (SignupRequest) returns (LoginResponse);
+}
+
+
+message SignupRequest {
+    string email = 1;
+    string username = 2;
+    string password = 3;
+}
+
+message LoginRequest {
+    string username = 1;
+    string password = 2;
+}
+
+message LoginResponse {
+    string jwt_token = 1;
+    bool is_valid = 2;
+}

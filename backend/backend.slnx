@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/AuthWorker/" />
+  <Folder Name="/AuthWorker/Data/" />
+  <Folder Name="/AuthWorker/Models/" />
+  <Project Path="AuthWorker/AuthWorker.csproj" />
+</Solution>
